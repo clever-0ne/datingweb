@@ -1,7 +1,5 @@
-import ContactAdminBanner from '@/components/ContactAdminBanner';
+﻿import { redirect } from 'next/navigation';
 
-export const metadata = { title: 'Deposit — Alpha Trade' };
-
-export default function DepositCheckoutPage() {
-  return <ContactAdminBanner title="Deposit" />;
+export default function DepositCheckout() {
+  redirect('/deposit');
 }

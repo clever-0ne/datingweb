@@ -1,7 +1,5 @@
-import ContactAdminBanner from '@/components/ContactAdminBanner';
+﻿import { redirect } from 'next/navigation';
 
-export const metadata = { title: 'Withdraw — Alpha Trade' };
-
-export default function WithdrawCheckoutPage() {
-  return <ContactAdminBanner title="Withdrawal" />;
+export default function WithdrawCheckout() {
+  redirect('/withdraw');
 }
