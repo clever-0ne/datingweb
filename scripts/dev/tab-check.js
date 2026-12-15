@@ -9,7 +9,6 @@ const BASE = 'http://localhost:3000';
 const ITEMS = [
   ['Home', 'M3 12l9-9 9 9v8a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z'],
   ['Invest', 'M3 17l6-6 4 4 8-8'],
-  ['Inventory', 'M3 7h18v10H3z'],
   ['Mining', 'M12 3v18M3 12h18'],
   ['Account', 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 20a8 8 0 0116 0'],
 ];

@@ -1,7 +1,7 @@
-import PaymentCheckout from '@/components/PaymentCheckout';
+import ContactAdminBanner from '@/components/ContactAdminBanner';
 
-export const metadata = { title: 'Deposit Checkout — Tesla Capital' };
+export const metadata = { title: 'Deposit — Alpha Trade' };
 
-export default function Page() {
-  return <PaymentCheckout kind="deposit" context="Deposit" defaultAmount={500} backHref="/deposit" />;
+export default function DepositCheckoutPage() {
+  return <ContactAdminBanner title="Deposit" />;
 }

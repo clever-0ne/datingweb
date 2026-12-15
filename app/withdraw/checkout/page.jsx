@@ -1,7 +1,7 @@
-import WithdrawCheckout from '@/components/WithdrawCheckout';
+import ContactAdminBanner from '@/components/ContactAdminBanner';
 
-export const metadata = { title: 'Withdrawal Checkout — Tesla Capital' };
+export const metadata = { title: 'Withdraw — Alpha Trade' };
 
-export default function Page() {
-  return <WithdrawCheckout backHref="/withdraw" />;
+export default function WithdrawCheckoutPage() {
+  return <ContactAdminBanner title="Withdrawal" />;
 }

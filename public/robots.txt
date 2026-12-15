@@ -18,7 +18,6 @@ Disallow: /withdraw
 Disallow: /transactions
 Disallow: /invest
 Disallow: /invest-dashboard
-Disallow: /inventory
 Disallow: /cloud-mining
 Disallow: /my-miners
 
