@@ -6,3 +6,5 @@ node_modules/
 .next/
 dist/
 build/
+# temporary copies of env files must never be committed
+.env*.hold

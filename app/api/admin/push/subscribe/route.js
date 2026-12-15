@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { readDb, writeDb, isAuthed } from '@/lib/db';
-import { pushConfigured, saveSubscription, removeSubscription, ADMIN_AUDIENCE } from '@/lib/push';
+import { adminPushConfigured, adminPushPublicKey, saveSubscription, removeSubscription, ADMIN_AUDIENCE } from '@/lib/push';
 
 /**
  * The admin console's half of /api/push/subscribe.
@@ -13,11 +13,11 @@ import { pushConfigured, saveSubscription, removeSubscription, ADMIN_AUDIENCE } 
 // Reads VAPID env at request time, so a key added after the build still works.
 export const dynamic = 'force-dynamic';
 
-// GET /api/admin/push/subscribe — whether push is available at all, so the
-// console can hide the toggle rather than offering something that cannot work.
+// GET /api/admin/push/subscribe — whether admin push is available, plus the
+// ADMIN public key (a separate keypair from the user app's).
 export async function GET(req) {
   if (!(await isAuthed(req))) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  return NextResponse.json({ ok: true, configured: pushConfigured });
+  return NextResponse.json({ ok: true, configured: adminPushConfigured, key: adminPushPublicKey() });
 }
 
 // POST /api/admin/push/subscribe — register this device for console alerts.

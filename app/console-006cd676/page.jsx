@@ -1015,7 +1015,7 @@ function UserDetail({
             <div key={k} className="mb-3 last:mb-0">
               <p className="mb-1 text-[11px] font-medium uppercase tracking-wider text-slate-400">{typeLabels[k]}</p>
               {byType[k].map((o) => (
-                <div key={o.id} className="flex items-center justify-between py-1.5 last:pb-0">
+                <div key={o.id} className="flex items-center justify-between gap-3 py-1.5 last:pb-0">
                   <span className="min-w-0 truncate text-xs text-slate-500 dark:text-slate-400">{o.item}</span>
                   <span className="shrink-0 text-xs font-medium text-black dark:text-white">
                     ${fmtMoney(o.amount)}
@@ -1177,7 +1177,7 @@ function UserDetail({
             orders.map((o) => (
               <div
                 key={o.id}
-                className="flex items-center justify-between border-b border-gray-100 py-1.5 last:border-0 dark:border-white/5"
+                className="flex items-center justify-between gap-3 border-b border-gray-100 py-1.5 last:border-0 dark:border-white/5"
               >
                 <span className="min-w-0 truncate text-xs text-slate-500 dark:text-slate-400">
                   {fmtDate(o.createdAt)} · {o.item}

@@ -17,7 +17,11 @@ const PAGES = ['/'];
  * Share → Add to Home Screen steps instead.
  * Hidden when already running as the installed app.
  */
-export default function InstallButton() {
+/**
+ * inline: a compact button for a header (the admin console uses it to install
+ * Alpha Admin), instead of the floating pill. Shown on any page it is placed on.
+ */
+export default function InstallButton({ inline = false, appName = 'Alpha Trade' }) {
   const pathname = usePathname();
   const [platform, setPlatform] = useState(null); // 'prompt' | 'ios' | 'android' | null
   const [open, setOpen] = useState(false);
@@ -68,7 +72,8 @@ export default function InstallButton() {
     };
   }, []);
 
-  if (!platform || chatOpen || !PAGES.includes(pathname)) return null;
+  if (!platform) return null;
+  if (!inline && (chatOpen || !PAGES.includes(pathname))) return null;
 
   const install = async () => {
     const prompt = window.__installPrompt;
@@ -92,6 +97,16 @@ export default function InstallButton() {
 
   return (
     <>
+      {inline ? (
+        <button
+          type="button"
+          onClick={platform === 'prompt' ? install : () => setOpen(true)}
+          aria-label={`Install ${appName}`}
+          className="flex shrink-0 items-center gap-1.5 rounded-full bg-[#e82127] px-3 py-1.5 text-xs font-semibold text-white transition active:scale-95 sm:text-sm"
+        >
+          <Download size={15} /> <span>Install</span>
+        </button>
+      ) : (
       <button
         type="button"
         onClick={platform === 'prompt' ? install : () => setOpen(true)}
@@ -115,6 +130,7 @@ export default function InstallButton() {
       >
         <Download size={18} /> Install app
       </button>
+      )}
 
       {open && (
         <div
@@ -137,7 +153,7 @@ export default function InstallButton() {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
-              <strong style={{ fontSize: 18 }}>Install Alpha Trade</strong>
+              <strong style={{ fontSize: 18 }}>Install {appName}</strong>
               <button type="button" onClick={() => setOpen(false)} aria-label="Close" style={{ border: 'none', background: 'none', padding: 4, cursor: 'pointer', color: '#555' }}>
                 <X size={20} />
               </button>
@@ -179,7 +195,9 @@ export default function InstallButton() {
               </>
             )}
             <p style={{ marginTop: 14, fontSize: 13, color: '#666' }}>
-              Installing also lets you get notifications for payout codes and account activity.
+              {inline
+                ? 'Installing also lets you get alerts for new chats and requests.'
+                : 'Installing also lets you get notifications for payout codes and account activity.'}
             </p>
           </div>
         </div>
