@@ -15,8 +15,8 @@ const SLIDES = [
     image: '/theme/images/vev_slider.jpg',
     title: (
       <>
-        Dedicated to <br />
-        building professional relationships
+        Invest with Alpha. <br />
+        Grow without limits.
       </>
     ),
     text:
@@ -28,7 +28,7 @@ const SLIDES = [
     image: '/theme/images/vev_slider2.jpg',
     title: (
       <>
-        Not only reliable, <br /> also result-oriented
+        Your money should <br /> work as hard as you do.
       </>
     ),
     text:
@@ -40,7 +40,7 @@ const SLIDES = [
     image: '/theme/images/vev_slider3.jpg',
     title: (
       <>
-        Tailor-made <br /> Investment Solutions
+        Built for investors <br /> who expect more.
       </>
     ),
     text:
