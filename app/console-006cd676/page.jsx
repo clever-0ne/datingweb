@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ArrowLeft, X } from 'lucide-react';
 import { COINS } from '@/lib/coins';
 import AdminChats, { useChatUnread } from '@/components/AdminChats';
+import AdminCryptoAddresses from '@/components/AdminCryptoAddresses';
 
 /** Card skeletons for the settings tab, used only when the console has no
  *  saved coins yet. Addresses start blank — the admin fills them in. */
@@ -603,6 +604,7 @@ export default function AdminConsole() {
       {/* ===================== Settings ===================== */}
       {tab === 'settings' && (
         <section>
+          <AdminCryptoAddresses />
           <div className="glass-card p-4 sm:p-6">
             <h3 className="mb-1 text-base font-medium text-black dark:text-white">Deposit Addresses &amp; Rates</h3>
             <p className="mb-6 text-xs text-slate-500 dark:text-slate-400">
