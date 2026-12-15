@@ -23,9 +23,9 @@ export default function PageLoader() {
     if (!el) return;
 
     // Long enough to read as a mark rather than a flicker of red.
-    const MIN_MS = 650;
+    const MIN_MS = 250;
     // A page that never finishes loading must not trap the visitor behind it.
-    const MAX_MS = 8000;
+    const MAX_MS = 3000;
 
     const shownAt = performance.now();
     let dismissed = false;
@@ -40,8 +40,9 @@ export default function PageLoader() {
       }, remaining);
     };
 
-    if (document.readyState === 'complete') dismiss();
-    else window.addEventListener('load', dismiss, { once: true });
+    // This effect runs once React has hydrated, so the page is already usable:
+    // dismiss now rather than waiting for every image and third-party script.
+    dismiss();
 
     const cap = window.setTimeout(() => {
       dismissed = true;

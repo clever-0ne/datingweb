@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ArrowLeft, X } from 'lucide-react';
 import { COINS } from '@/lib/coins';
+import AdminChats, { useChatUnread } from '@/components/AdminChats';
 
 /** Card skeletons for the settings tab, used only when the console has no
  *  saved coins yet. Addresses start blank — the admin fills them in. */
@@ -82,6 +83,7 @@ const saveBtnCls =
 
 export default function AdminConsole() {
   const [tab, setTab] = useState('users');
+  const chatUnread = useChatUnread();
 
   const [users, setUsers] = useState([]);
   const [deposits, setDeposits] = useState([]);
@@ -371,10 +373,21 @@ export default function AdminConsole() {
             </span>
           )}
         </button>
+        <button type="button" onClick={() => setTab('chats')} className={tabCls('chats')}>
+          Chats
+          {chatUnread > 0 && (
+            <span className="inline-flex shrink-0 items-center rounded-full bg-[#e82127] px-1.5 py-0.5 text-[10px] font-semibold text-white sm:px-2 sm:text-[11px]">
+              {chatUnread}
+            </span>
+          )}
+        </button>
         <button type="button" onClick={() => setTab('settings')} className={tabCls('settings')}>
           Settings
         </button>
       </div>
+
+      {/* ===================== Chats ===================== */}
+      {tab === 'chats' && <AdminChats />}
 
       {/* ===================== Users ===================== */}
       {tab === 'users' && (

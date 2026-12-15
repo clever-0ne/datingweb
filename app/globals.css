@@ -332,9 +332,17 @@ a { color: inherit; text-decoration: none; }
   display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
   border-radius: 10px; font-weight: 600; cursor: pointer; border: 0;
   white-space: nowrap; line-height: 1.2; padding: 0.55rem 1rem; font-size: 0.85rem;
-  transition: filter 0.15s ease, background-color 0.15s ease;
+  transition: filter 0.15s ease, background-color 0.15s ease, transform 0.08s ease;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none;
 }
-.btn:hover { filter: brightness(1.12); }
+@media (hover: hover) { .btn:hover { filter: brightness(1.12); } }
+.btn:active { transform: scale(0.97); filter: brightness(0.95); }
+.btn:disabled, .btn[aria-disabled='true'] { cursor: not-allowed; opacity: 0.6; transform: none; }
+
+/* Instant taps everywhere: no double-tap-zoom wait, no grey flash on mobile. */
+a, button, [role='button'], label, summary, select, input[type='checkbox'], input[type='radio'] {
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
 .btn-pri  { background: linear-gradient(135deg, var(--primary-2), var(--primary)); color: #fff; }
 .btn-sec  { background: var(--secondary); color: #fff; }
 .btn-ghost { background: var(--soft); border: 1px solid var(--hairline-strong); color: var(--text); }
@@ -611,13 +619,13 @@ body.conult-page img.processor {
   background: var(--boot-bg);
   /* No JavaScript: this is the only thing that takes the splash away. The
      effect in PageLoader dismisses it far sooner in every normal load. */
-  animation: boot-retire 0.5s ease 5s forwards;
+  animation: boot-retire 0.5s ease 3s forwards;
 }
 
 /* A different animation-name on purpose. Swapping only the duration or delay
    of a running animation does not restart it, so the fade would jump to its
    end instead of playing. */
-.boot[data-leaving='true'] { animation: boot-out 0.45s ease forwards; }
+.boot[data-leaving='true'] { animation: boot-out 0.25s ease forwards; pointer-events: none; }
 
 @keyframes boot-out {
   to { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -871,14 +879,53 @@ body { top: 0 !important; position: static !important; }
 .goog-text-highlight { background: none !important; box-shadow: none !important; }
 font[style] { background: transparent !important; box-shadow: none !important; }
 
-/* Smartsupp chat: on phones it opens full-screen from top:0, and with
-   viewport-fit=cover that puts its header under the status bar (blurred and
-   unreachable on iOS). Only the full-width (opened, mobile) state is matched. */
+/* ---- Live chat (components/SupportButton.jsx) ---- */
+.chat-badge {
+  position: absolute; top: -2px; right: -2px; min-width: 20px; height: 20px; padding: 0 5px;
+  border-radius: 10px; background: #e82127; color: #fff; font-size: 11px; font-weight: 700;
+  line-height: 20px; text-align: center; box-shadow: 0 0 0 2px #fff;
+  animation: chat-pop 0.2s ease-out;
+}
+@keyframes chat-pop { from { transform: scale(0.4); } to { transform: scale(1); } }
+.chat-panel {
+  position: fixed; right: 16px; bottom: 24px; z-index: 96;
+  width: 360px; height: 520px; max-height: calc(100dvh - 48px);
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--bg); border: 1px solid var(--hairline-strong); border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(10, 20, 50, 0.25);
+  animation: chat-in 0.16s ease-out;
+}
+@keyframes chat-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.chat-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 16px; border-bottom: 1px solid var(--hairline);
+}
+.chat-close {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px;
+  border: 0; background: var(--soft); color: var(--text); cursor: pointer;
+}
+.chat-list { flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; overscroll-behavior: contain; }
+.chat-hint { margin: auto; max-width: 240px; text-align: center; font-size: 0.85rem; }
+.chat-msg { display: flex; flex-direction: column; max-width: 80%; }
+.chat-msg.is-me { align-self: flex-end; align-items: flex-end; }
+.chat-msg.is-them { align-self: flex-start; align-items: flex-start; }
+.chat-bubble {
+  padding: 8px 12px; border-radius: 14px; font-size: 0.9rem; line-height: 1.35;
+  white-space: pre-wrap; word-break: break-word;
+}
+.chat-msg.is-me .chat-bubble { background: var(--primary); color: #fff; border-bottom-right-radius: 4px; }
+.chat-msg.is-them .chat-bubble { background: var(--soft); color: var(--text); border: 1px solid var(--hairline); border-bottom-left-radius: 4px; }
+.chat-time { margin-top: 2px; font-size: 10px; }
+.chat-error { padding: 0 14px 6px; font-size: 0.8rem; color: #e82127; }
+.chat-form { display: flex; align-items: flex-end; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--hairline); }
+.chat-input { flex: 1; resize: none; max-height: 110px; min-height: 40px; font-size: 16px; }
+.chat-send { width: 42px; height: 40px; padding: 0; flex-shrink: 0; }
+.chat-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+/* Phones: full screen, clear of the status bar and home indicator. */
 @media (max-width: 767px) {
-  #smartsupp-widget-container [data-testid="widgetMessengerFrame"][style*="width: 100%"] {
-    top: env(safe-area-inset-top, 0px) !important;
-    bottom: env(safe-area-inset-bottom, 0px) !important;
-    height: auto !important;
-    max-height: none !important;
+  .chat-panel {
+    inset: env(safe-area-inset-top, 0px) 0 0 0; width: auto; height: auto; max-height: none;
+    border-radius: 0; border: 0; padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 }
+@media (prefers-reduced-motion: reduce) { .chat-panel, .chat-badge { animation: none; } }

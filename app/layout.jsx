@@ -1,5 +1,4 @@
 import './globals.css';
-import Script from 'next/script';
 import AppChrome from '@/components/AppChrome';
 import PageLoader from '@/components/PageLoader';
 import PullToRefresh from '@/components/PullToRefresh';
@@ -27,6 +26,7 @@ export const metadata = {
     // black icon. Bump it whenever the icons are regenerated.
     apple: '/assets/apple-touch-icon.png?v=2',
   },
+  other: { 'mobile-web-app-capable': 'yes' },
   appleWebApp: {
     capable: true,
     title: 'Alpha Trade',
@@ -64,9 +64,6 @@ const NO_ZOOM = `(function(){var o={passive:false};function p(e){e.preventDefaul
 // Chrome's install prompt can fire before React mounts; keep it for InstallButton.
 const INSTALL_BOOT = `window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__installPrompt=e;window.dispatchEvent(new Event('installpromptready'))});`;
 
-// Smartsupp live-chat support widget; only loaded when a key is configured.
-const SMARTSUPP_KEY = process.env.NEXT_PUBLIC_SMARTSUPP_KEY;
-
 export default function RootLayout({ children }) {
   return (
     // suppressHydrationWarning: THEME_BOOT writes data-theme onto <html> before
@@ -85,21 +82,8 @@ export default function RootLayout({ children }) {
             <AppChrome>{children}</AppChrome>
           </LocaleProvider>
         </WalletProvider>
-        {/* Smartsupp's own bubble is hidden (hideWidget) — this draggable one opens the chat. */}
-        {SMARTSUPP_KEY && <SupportButton />}
-        {SMARTSUPP_KEY && (
-          <Script id="smartsupp-loader" strategy="lazyOnload">
-            {`var _smartsupp = _smartsupp || {};
-_smartsupp.key = ${JSON.stringify(SMARTSUPP_KEY)};
-_smartsupp.hideWidget = true;
-window.smartsupp||(function(d) {
-  var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
-  s=d.getElementsByTagName('script')[0];c=d.createElement('script');
-  c.type='text/javascript';c.charset='utf-8';c.async=true;
-  c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
-})(document);`}
-          </Script>
-        )}
+        {/* Live chat with the admin (draggable bubble). */}
+        <SupportButton />
       </body>
     </html>
   );
