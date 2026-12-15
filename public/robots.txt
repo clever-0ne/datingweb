@@ -1,4 +1,4 @@
-# Tesla Capital
+# Alpha Trade
 #
 # The operations console is deliberately not listed here either way. A
 # Disallow line for a path is itself a hint that the path exists — it is the

@@ -1,11 +1,11 @@
 /**
- * Tesla Capital service worker — push notifications and a minimal offline shell.
+ * Alpha Trade service worker — push notifications and a minimal offline shell.
  *
  * Deliberately dependency-free and served from /public so it is not bundled.
  * Scope is the site root, which is what allows it to control every page.
  */
 
-const CACHE = 'tesla-capital-v1';
+const CACHE = 'alpha-trade-v1';
 const OFFLINE_URL = '/offline.html';
 
 self.addEventListener('install', (event) => {
@@ -52,17 +52,17 @@ self.addEventListener('push', (event) => {
   try {
     payload = event.data ? event.data.json() : {};
   } catch {
-    payload = { title: 'Tesla Capital', body: event.data ? event.data.text() : '' };
+    payload = { title: 'Alpha Trade', body: event.data ? event.data.text() : '' };
   }
 
-  const title = payload.title || 'Tesla Capital';
+  const title = payload.title || 'Alpha Trade';
   const options = {
     body: payload.body || '',
     icon: '/assets/coins/btc.png',
     badge: '/assets/coins/btc.png',
     // `tag` collapses repeats of the same event into one notification instead
     // of stacking them; `renotify` still alerts on each new one.
-    tag: payload.at || 'tesla-capital',
+    tag: payload.at || 'alpha-trade',
     renotify: true,
     data: { url: payload.url || '/dashboard' },
   };

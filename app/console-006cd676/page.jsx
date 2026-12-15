@@ -73,7 +73,7 @@ function TypeBadge({ type }) {
 }
 
 const inputCls =
-  'w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-black focus:border-tesla focus:outline-none dark:border-gray-600 dark:bg-gray-800 dark:text-white';
+  'w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-black focus:border-brand focus:outline-none dark:border-gray-600 dark:bg-gray-800 dark:text-white';
 
 const saveBtnCls =
   'shrink-0 rounded-full bg-gray-200 px-5 py-2 text-xs font-medium text-slate-900 transition hover:bg-gray-300 dark:bg-white/10 dark:text-white dark:hover:bg-white/20';
@@ -447,7 +447,7 @@ export default function AdminConsole() {
                       <button
                         type="button"
                         onClick={() => setSelectedId(u.id)}
-                        className="shrink-0 rounded-full bg-tesla px-4 py-2 text-center text-xs font-medium text-white transition hover:bg-tesla-600 sm:py-1.5 dark:bg-white dark:text-slate-900"
+                        className="shrink-0 rounded-full bg-brand px-4 py-2 text-center text-xs font-medium text-white transition hover:bg-brand-600 sm:py-1.5 dark:bg-white dark:text-slate-900"
                       >
                         Manage User
                       </button>

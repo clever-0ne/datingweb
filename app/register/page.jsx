@@ -50,7 +50,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <AuthShell title="Create Account" subtitle="Open your Tesla Capital account in a minute.">
+    <AuthShell title="Create Account" subtitle="Open your Alpha Trade account in a minute.">
       <form onSubmit={submit} className="space-y-4" noValidate>
         <div>
           <label htmlFor="reg-name" className={authLabelCls}>

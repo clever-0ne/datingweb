@@ -119,7 +119,7 @@ export default function AccountPage() {
               <img src={user?.profileImage || '/assets/avatar.svg'} alt="Profile" className="h-full w-full object-cover" />
             </div>
             <div className="min-w-0">
-              <p className="mb-1 text-[11px] font-semibold uppercase tracking-widest mut">Tesla Capital</p>
+              <p className="mb-1 text-[11px] font-semibold uppercase tracking-widest mut">Alpha Trade</p>
               <h1 className="mb-1 truncate text-2xl font-semibold hi">Hi, {user?.name || 'there'}</h1>
               <p className="truncate text-sm mut">{user?.email || ''}</p>
             </div>

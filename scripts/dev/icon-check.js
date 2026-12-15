@@ -16,7 +16,7 @@ const ROUTES = ['/', '/login', '/register', '/dashboard'];
       await page.waitForTimeout(400);
       const marks = await page.evaluate(() => {
         return [...document.querySelectorAll('img')]
-          .filter((i) => /logo|tesla/i.test(i.getAttribute('src') || ''))
+          .filter((i) => /logo|alpha/i.test(i.getAttribute('src') || ''))
           .map((i) => {
             const cs = getComputedStyle(i);
             const r = i.getBoundingClientRect();

@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { useWallet, fmtMoney } from '@/lib/wallet';
 import { usePrices } from '@/lib/prices';
 import { fmtPrice, fmtChange } from '@/lib/market';
-import { CARS } from '@/lib/cars';
 import { glowOf } from '@/lib/ui';
 import TradingViewChart from '@/components/TradingViewChart';
 import {
@@ -27,17 +26,6 @@ const TXN_ICONS = {
   cpu: Cpu,
   'shopping-bag': Briefcase,
 };
-
-// Derived from the same catalogue /inventory and the checkout read, so the
-// prices here cannot disagree with what a purchase actually costs.
-const CHIPS = ['chip-b', 'chip-g', 'chip-p'];
-const INVENTORY = CARS.slice(0, 3).map((c, i) => ({
-  slug: c.slug,
-  name: `Tesla ${c.model}`,
-  meta: `${c.year} · ${c.badge || 'Available'}`,
-  price: c.priceLabel,
-  chip: CHIPS[i % CHIPS.length],
-}));
 
 export default function DashboardPage() {
   const [hidden, setHidden] = useState(false);
@@ -257,26 +245,6 @@ export default function DashboardPage() {
                   <p className="text-lg font-semibold hi">{fmtMoney(referralBonus)}</p>
                 </div>
               </div>
-            </div>
-          </div>
-
-          {/* Inventory */}
-          <div className="panel overflow-hidden">
-            <div className="flex items-center justify-between p-4 sm:p-5" style={{ borderBottom: '1px solid var(--soft)' }}>
-              <h3 className="text-sm font-semibold hi sm:text-base">Inventory</h3>
-              <Link href="/inventory" className="flex items-center gap-1 text-xs blut sm:text-sm">Browse all <ChevronRight size={16} /></Link>
-            </div>
-            <div className="p-2">
-              {INVENTORY.map((v) => (
-                <Link key={v.slug} href={`/inventory/${v.slug}`} className="flex items-center gap-3 rounded-lg p-3 hover:bg-white/5">
-                  <span className={`chip ${v.chip} h-10 w-10 rounded-lg`}><Car size={20} /></span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold hi">{v.name}</span>
-                    <span className="block text-xs mut">{v.meta}</span>
-                  </span>
-                  <span className="text-sm font-semibold hi">{v.price}</span>
-                </Link>
-              ))}
             </div>
           </div>
         </div>

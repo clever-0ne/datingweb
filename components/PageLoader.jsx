@@ -55,12 +55,12 @@ export default function PageLoader() {
   }, []);
 
   return (
-    <div ref={ref} className="boot" role="status" aria-label="Loading Tesla Capital">
+    <div ref={ref} className="boot" role="status" aria-label="Loading Alpha Trade">
       <span className="boot__mark">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/assets/tesla-t.svg" alt="" width="40" height="38" />
+        <img src="/assets/alpha-mark.svg" alt="" width="40" height="37" />
       </span>
-      <span className="boot__word">Tesla Capital</span>
+      <span className="boot__word">Alpha Trade</span>
     </div>
   );
 }

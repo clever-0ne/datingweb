@@ -19,7 +19,7 @@ export const authBtnCls =
  *   'console' — the admin login. The wordmark alone and nothing else.
  *
  * Both variants show the mark on its own: /assets/logo.svg already *is* the
- * TESLA wordmark, so the "Tesla Capital" text that used to sit beside it said
+ * ALPHA wordmark, so the "Alpha Trade" text that used to sit beside it said
  * the same thing twice and made the bar read as cluttered. The mark is itself
  * an <a href="/">, so dropping the separate "Back to home" link costs nothing.
  */
@@ -38,12 +38,12 @@ export default function AuthShell({ title, subtitle, variant = 'app', children }
         <header className="border-b border-white/10 bg-black/90 backdrop-blur-xl">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex h-16 items-center justify-between">
-              <a href="/" className="flex items-center" aria-label="Tesla Capital — home">
+              <a href="/" className="flex items-center" aria-label="Alpha Trade — home">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/assets/logo.svg"
-                  alt="Tesla Capital"
-                  className={`w-auto invert ${isConsole ? 'h-5' : 'h-2'}`}
+                  alt="Alpha Trade"
+                  className={`w-auto invert ${isConsole ? 'h-7' : 'h-4'}`}
                 />
               </a>
             </div>

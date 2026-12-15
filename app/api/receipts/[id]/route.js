@@ -34,7 +34,7 @@ export async function GET(req, { params }) {
       balanceAfter: Number(order.balanceAfter) || 0,
       issuedAt: order.createdAt,
       customer: { name: order.user || session.profile.name, email: order.email || session.profile.email },
-      issuer: 'Tesla Capital',
+      issuer: 'Alpha Trade',
     },
   });
 }

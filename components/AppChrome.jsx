@@ -117,7 +117,7 @@ export default function AppChrome({ children }) {
         <div className="flex min-h-full flex-col">
           <div className="flex h-16 items-center justify-between px-6" style={{ borderBottom: '1px solid var(--hairline)' }}>
             <Link href="/dashboard" onClick={() => setSidebarOpen(false)}>
-              <img src="/assets/logo.svg" alt="Tesla Capital" className="logo" style={{ height: 15, width: 'auto' }} />
+              <img src="/assets/logo.svg" alt="Alpha Trade" className="logo" style={{ height: 18, width: 'auto' }} />
             </Link>
             <button className="icon-btn lg:hidden" onClick={() => setSidebarOpen(false)} aria-label="Close">
               <X size={18} />
@@ -259,7 +259,7 @@ export default function AppChrome({ children }) {
           style={{ borderColor: 'var(--hairline)', background: 'var(--chrome-2)' }}
         >
           <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 sm:px-6 md:flex-row">
-            <p className="mut text-xs">&copy; 2026 Tesla Capital. All rights reserved.</p>
+            <p className="mut text-xs">&copy; 2026 Alpha Trade. All rights reserved.</p>
             <div className="mut flex items-center gap-4 text-xs">
               <Link href="/terms" className="hover-tx">Terms of Service</Link>
               <span>Privacy Policy</span>

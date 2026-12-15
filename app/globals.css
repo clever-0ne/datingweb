@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Tesla Capital — two palettes, light first.
+/* Alpha Trade — two palettes, light first.
 
    `:root` is the light theme and therefore the default: someone who has never
    chosen gets white. `:root[data-theme="dark"]` restates the values the app was
@@ -16,7 +16,7 @@
    a second copy of the stylesheet. */
 
 :root {
-  /* --- Tesla light: Electric Blue on white --- */
+  /* --- Alpha light: Electric Blue on white --- */
   --primary: #3e6ae1;
   --primary-2: #3e6ae1;
   --primary-rgb: 62 106 225;
@@ -449,7 +449,7 @@ table.tbl tr:last-child td { border-bottom: 0; }
 }
 
 /* ============================================================
-   Admin Console (Tesla XTeam) — light console theme
+   Admin Console (Alpha) — light console theme
    Mirrors /dist/tailwind.css from the source build.
    ============================================================ */
 

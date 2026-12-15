@@ -1,0 +1,8 @@
+<svg width="100" height="92" viewBox="0 0 100 92" xmlns="http://www.w3.org/2000/svg">
+  <!-- Alpha mark: an open "A" whose crossbar is a rising delta (growth).
+       Red on transparent, so it sits on the white plate of the app icons. -->
+  <g fill="#e82127">
+    <path d="M42 0H58L100 92H80L50 26L20 92H0Z"/>
+    <path d="M50 50L63 78H37Z"/>
+  </g>
+</svg>

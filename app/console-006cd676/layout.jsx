@@ -90,7 +90,7 @@ export default function AdminLayout({ children }) {
             <div className="flex min-w-0 items-center gap-2 sm:gap-3">
               <span className="flex shrink-0 items-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/assets/logo.svg" alt="Tesla Capital" className="h-5 w-auto filter brightness-0 invert" />
+                <img src="/assets/logo.svg" alt="Alpha Trade" className="h-5 w-auto filter brightness-0 invert" />
               </span>
               <span className="hidden shrink-0 items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-900 sm:inline-flex">
                 <Shield className="mr-1 h-3 w-3 text-purple" />

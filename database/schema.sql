@@ -1,4 +1,4 @@
--- Tesla Capital — MySQL schema (from Archive 2 migrations)
+-- Alpha Trade — MySQL schema (from Archive 2 migrations)
 -- Import this into MySQL, then point the app at it via .env.
 
 CREATE TABLE users (
@@ -138,7 +138,7 @@ CREATE TABLE kycs (
 
 CREATE TABLE settings (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  site_name VARCHAR(255) DEFAULT 'Tesla Capital',
+  site_name VARCHAR(255) DEFAULT 'Alpha Trade',
   s_currency VARCHAR(10) DEFAULT '$',
   minamt DECIMAL(18,2) DEFAULT 10,
   enable_with VARCHAR(10) DEFAULT 'true',

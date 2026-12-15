@@ -159,7 +159,7 @@ export default function MyMinersPage() {
       <div className="panel relative mb-6 overflow-hidden p-6 sm:p-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-widest mut">Tesla Capital</p>
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-widest mut">Alpha Trade</p>
             <h1 className="mb-1 text-2xl font-semibold hi">My Miners</h1>
             <p className="text-sm mut">Track your active and completed mining contracts.</p>
             {matured.length > 0 && (

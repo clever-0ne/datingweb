@@ -36,7 +36,7 @@ export default function CloudMiningPage() {
       <div className="panel relative mb-6 overflow-hidden p-6 sm:p-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-widest mut">Tesla Capital</p>
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-widest mut">Alpha Trade</p>
             <h1 className="mb-1 text-2xl font-semibold hi">Cloud Mining</h1>
             <p className="text-sm mut">Buy a time-limited contract and earn a fixed return at maturity.</p>
             <div className="mt-3 inline-flex items-center gap-2 rounded-full px-3 py-1.5" style={{ background: 'var(--ok-bg)', border: '1px solid var(--ok-bg)' }}>

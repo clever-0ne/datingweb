@@ -14,7 +14,7 @@ const MULTIPLE = `${Math.round((1 + INVESTMENT_PLANS[0].roi / 100) * 100) / 100}
 
 const PLATFORM = [
   { label: 'Portfolio Value', value: '$2.4B+', note: 'Fleet-backed returns with transparent tracking' },
-  { label: 'Avg. Annual Yield', value: '18.4%', note: 'Earn yield on Tesla vehicle inventory', green: true },
+  { label: 'Avg. Annual Yield', value: '18.4%', note: 'Earn yield on Alpha portfolios', green: true },
   { label: 'Active Investors', value: '150K+', note: 'Fund with BTC, ETH, USDT and more' },
 ];
 

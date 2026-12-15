@@ -137,7 +137,7 @@ export default function InstallButton() {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
-              <strong style={{ fontSize: 18 }}>Install Tesla Capital</strong>
+              <strong style={{ fontSize: 18 }}>Install Alpha Trade</strong>
               <button type="button" onClick={() => setOpen(false)} aria-label="Close" style={{ border: 'none', background: 'none', padding: 4, cursor: 'pointer', color: '#555' }}>
                 <X size={20} />
               </button>

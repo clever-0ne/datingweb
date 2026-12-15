@@ -41,7 +41,7 @@
     {
       "id": "TC-48-2091",
       "name": "Alexander Carter",
-      "email": "alexander.carter@teslacapital.io",
+      "email": "alexander.carter@alphatrade.io",
       "role": "user",
       "balance": 46253.13,
       "profileImage": null,
@@ -98,7 +98,7 @@
     {
       "id": "TC-48-2095",
       "name": "Amara Okafor",
-      "email": "amara.okafor@teslacapital.io",
+      "email": "amara.okafor@alphatrade.io",
       "role": "user",
       "balance": 0,
       "profileImage": null,
@@ -184,7 +184,7 @@
     {
       "id": "O-3001",
       "userId": "TC-48-2091",
-      "item": "Tesla Growth Fund",
+      "item": "Alpha Growth Fund",
       "amount": 50000,
       "type": "investment",
       "createdAt": "2026-08-01T10:00:00.000Z"
@@ -269,7 +269,7 @@
       "id": "ACC-9F75771F",
       "userId": "TC-48-2091",
       "name": "Alexander Carter",
-      "email": "alexander.carter@teslacapital.io",
+      "email": "alexander.carter@alphatrade.io",
       "salt": "bcf59af6dc2a9e430dbf5605ad9040af",
       "hash": "fe55d0ee48e251452898b6f9c51f999446f8c44d5f26633ec5e36794bf5e7481cea55173fe09de752e584837ff3f5130fa53a9d1cb96eac4b2ecac1c9e32d12a",
       "createdAt": "2026-01-05T09:00:00.000Z"
@@ -278,7 +278,7 @@
       "id": "ACC-29E74353",
       "userId": "TC-48-2095",
       "name": "Amara Okafor",
-      "email": "amara.okafor@teslacapital.io",
+      "email": "amara.okafor@alphatrade.io",
       "salt": "182b8a875e3680d1442fc63a4f09a41d",
       "hash": "e29d7ead09d88f58bf830b9a0d42278adabfe980782335c53bfccffdf55650c02cc31941aa565f99c35cb58a6f69f4d19a18507146d640458e0581f67b12fb8a",
       "createdAt": "2026-01-05T09:00:00.000Z"

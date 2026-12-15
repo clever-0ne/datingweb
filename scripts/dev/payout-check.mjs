@@ -91,11 +91,11 @@ async function runPayout({ label, endpoint, collection, adminBase, expectedGross
 
 let U, A;
 try {
-  const ul = await call('/api/auth/login', { method: 'POST', body: { email: 'alexander.carter@teslacapital.io', password: 'password123' } });
+  const ul = await call('/api/auth/login', { method: 'POST', body: { email: 'alexander.carter@alphatrade.io', password: 'password123' } });
   if (!ul.data.ok) throw new Error('customer login failed: ' + (ul.data.error || ul.status));
   U = ul.cookies;
 
-  const al = await call('/api/admin/login', { method: 'POST', body: { email: 'admin@teslacapital.io', password: 'admin123' } });
+  const al = await call('/api/admin/login', { method: 'POST', body: { email: 'admin@alphatrade.io', password: 'admin123' } });
   if (!al.data.ok) throw new Error('admin login failed: ' + (al.data.error || al.status));
   A = al.cookies;
 

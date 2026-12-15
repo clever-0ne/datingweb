@@ -1,5 +1,5 @@
 /**
- * Regenerate the app icons from public/assets/tesla-t.svg.
+ * Regenerate the app icons from public/assets/alpha-mark.svg.
  *
  *   node scripts/make-icons.mjs
  *
@@ -14,7 +14,7 @@ import path from 'path';
 import sharp from 'sharp';
 
 const ROOT = process.cwd();
-const SRC = path.join(ROOT, 'public', 'assets', 'tesla-t.svg');
+const SRC = path.join(ROOT, 'public', 'assets', 'alpha-mark.svg');
 const OUT = path.join(ROOT, 'public', 'assets');
 
 const WHITE = { r: 255, g: 255, b: 255, alpha: 1 };
@@ -107,10 +107,10 @@ const g = await glyph();
 const meta = await sharp(g).metadata();
 console.log(`glyph trimmed to ${meta.width}x${meta.height}\n`);
 
-await plate(192, 0.56, 'tesla-logo-192.png');
-await plate(512, 0.56, 'tesla-logo-512.png');
+await plate(192, 0.56, 'alpha-logo-192.png');
+await plate(512, 0.56, 'alpha-logo-512.png');
 // Maskable icons get cropped to a circle by the launcher, so they need a
 // smaller glyph inside a bigger safe area than the "any" icons.
-await plate(512, 0.42, 'tesla-logo-maskable-512.png');
+await plate(512, 0.42, 'alpha-logo-maskable-512.png');
 await plate(180, 0.56, 'apple-touch-icon.png');
 await favicon([16, 32, 48]);

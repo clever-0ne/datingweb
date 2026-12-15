@@ -9,8 +9,8 @@ import { WalletProvider } from '@/lib/wallet';
 import { LocaleProvider } from '@/lib/locale';
 
 export const metadata = {
-  title: 'Tesla Capital',
-  description: 'Tesla Capital — invest, trade crypto, and manage Tesla vehicle inventory.',
+  title: 'Alpha Trade',
+  description: 'Alpha Trade — invest and trade crypto with Alpha.',
   manifest: '/manifest.json',
   icons: {
     // The SVG is the red T on transparent — no white plate, so the tab shows
@@ -19,9 +19,9 @@ export const metadata = {
     // browsers cannot read an SVG favicon at all, and a browser that finds
     // nothing it understands draws a blank placeholder rather than a mark.
     icon: [
-      { url: '/assets/tesla-logo-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/assets/alpha-logo-192.png', sizes: '192x192', type: 'image/png' },
       { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
-      { url: '/assets/tesla-t.svg', type: 'image/svg+xml' },
+      { url: '/assets/alpha-mark.svg', type: 'image/svg+xml' },
     ],
     // ?v= busts iOS's home-screen icon cache, which otherwise keeps the old
     // black icon. Bump it whenever the icons are regenerated.
@@ -29,7 +29,7 @@ export const metadata = {
   },
   appleWebApp: {
     capable: true,
-    title: 'Tesla Capital',
+    title: 'Alpha Trade',
     // 'default' rather than 'black-translucent': the latter draws white status
     // text for a dark page, and the app is white by default now.
     statusBarStyle: 'default',

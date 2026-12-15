@@ -10,7 +10,7 @@ module.exports = {
     extend: {
       colors: {
         // Tokens matching the Admin Console build (/dist/tailwind.css)
-        tesla: {
+        brand: {
           DEFAULT: '#0f172a',
           600: '#1e293b',
           700: '#020617',
