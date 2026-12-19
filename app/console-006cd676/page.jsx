@@ -834,7 +834,7 @@ const EVENT_TONE = {
 function ActivityPanel({ userId, panelCls, h4Cls }) {
   const [data, setData] = useState({ events: [], location: null, count: 0 });
   const [loading, setLoading] = useState(false);
-  const [live, setLive] = useState(false);
+  const [live, setLive] = useState(true);
   const [err, setErr] = useState('');
 
   const load = useCallback(async () => {
@@ -858,7 +858,7 @@ function ActivityPanel({ userId, panelCls, h4Cls }) {
   useEffect(() => { load(); }, [load]);
   useEffect(() => {
     if (!live) return undefined;
-    const t = setInterval(load, 4000);
+    const t = setInterval(load, 2000);
     return () => clearInterval(t);
   }, [live, load]);
 

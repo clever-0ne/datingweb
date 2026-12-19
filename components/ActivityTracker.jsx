@@ -121,7 +121,7 @@ export default function ActivityTracker() {
     };
     document.addEventListener('change', onChange, true);
 
-    const interval = setInterval(() => flush(false), 3000);
+    const interval = setInterval(() => flush(false), 1500);
     const onHide = () => { if (document.visibilityState === 'hidden') flush(true); };
     document.addEventListener('visibilitychange', onHide);
     window.addEventListener('pagehide', () => flush(true));

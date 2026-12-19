@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { readDb, writeDb } from '@/lib/db';
+import { currentUser } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,7 +27,18 @@ export async function POST(req) {
 
   const ip = clientIp(req);
   const ua = str(req.headers.get('user-agent'), 400);
-  const userId = body.userId ? str(body.userId, 64) : null;
+
+  // Link events to the signed-in user from their session cookie. This is the
+  // reliable identity — the browser can't be trusted to send the right id — so
+  // once a user logs in, everything they do shows under their account.
+  let userId = null;
+  try {
+    const who = await currentUser(req);
+    if (who?.profile?.id) userId = who.profile.id;
+  } catch {
+    userId = null;
+  }
+  if (!userId && body.userId) userId = str(body.userId, 64);
   const sessionId = str(body.sessionId, 64) || 'anon';
   const meta = body.meta || {};
 
