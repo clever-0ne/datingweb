@@ -800,6 +800,142 @@ function PlanCard({ title, empty, items, onRipen, panelCls, h4Cls }) {
 
 /* ---------------- user detail ---------------- */
 
+function timeOf(ts) {
+  try {
+    return new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  } catch {
+    return '';
+  }
+}
+
+function describeEvent(e) {
+  const f = e.field || 'field';
+  switch (e.kind) {
+    case 'page': return { verb: 'Opened', text: e.path || e.value || '—', tone: 'page' };
+    case 'tap': return { verb: 'Tapped', text: e.value || e.field || e.detail || '—', tone: 'tap' };
+    case 'type': return { verb: 'Typed', text: `${f}: "${e.value || ''}"`, tone: 'type' };
+    case 'focus': return { verb: 'Focused', text: f, tone: 'focus' };
+    case 'blur_empty': return { verb: 'Left empty', text: f, tone: 'empty' };
+    case 'session': return { verb: 'Session', text: e.detail || 'started', tone: 'session' };
+    default: return { verb: e.kind || 'Event', text: e.value || e.detail || '', tone: 'other' };
+  }
+}
+
+const EVENT_TONE = {
+  page: 'bg-[#dbeafe] text-[#1e40af]',
+  tap: 'bg-[#e0e7ff] text-[#3730a3]',
+  type: 'bg-[#dcfce7] text-[#166534]',
+  focus: 'bg-[#fef9c3] text-[#854d0e]',
+  empty: 'bg-[#fee2e2] text-[#b91c1c]',
+  session: 'bg-[#f1f5f9] text-[#334155]',
+  other: 'bg-[#f1f5f9] text-[#334155]',
+};
+
+function ActivityPanel({ userId, panelCls, h4Cls }) {
+  const [data, setData] = useState({ events: [], location: null, count: 0 });
+  const [loading, setLoading] = useState(false);
+  const [live, setLive] = useState(false);
+  const [err, setErr] = useState('');
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    try {
+      const r = await fetch(`/api/admin/users/${userId}/activity`, { credentials: 'same-origin' });
+      const j = await r.json();
+      if (r.ok) {
+        setData({ events: j.events || [], location: j.location || null, count: j.count || 0 });
+        setErr('');
+      } else {
+        setErr(j.error || 'Failed to load activity.');
+      }
+    } catch {
+      setErr('Failed to load activity.');
+    } finally {
+      setLoading(false);
+    }
+  }, [userId]);
+
+  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    if (!live) return undefined;
+    const t = setInterval(load, 4000);
+    return () => clearInterval(t);
+  }, [live, load]);
+
+  const loc = data.location;
+  const locText = loc
+    ? [loc.city, loc.region, loc.country].filter(Boolean).join(', ') || '—'
+    : '—';
+
+  return (
+    <div className={`mt-4 ${panelCls}`}>
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <h4 className={h4Cls}>Live Activity</h4>
+        <div className="flex items-center gap-2">
+          <label className="flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">
+            <input type="checkbox" checked={live} onChange={(e) => setLive(e.target.checked)} />
+            Live
+          </label>
+          <button
+            type="button"
+            onClick={load}
+            className="rounded-full bg-[#1e40af] px-3 py-1 text-[11px] font-medium text-white transition hover:bg-[#1e3a8a] disabled:opacity-60"
+            disabled={loading}
+          >
+            {loading ? 'Loading…' : 'Refresh'}
+          </button>
+        </div>
+      </div>
+
+      {/* Location / where the user is from */}
+      <div className="mb-3 grid grid-cols-2 gap-x-3 gap-y-1.5 rounded-lg border border-slate-200 bg-white p-3 text-xs sm:grid-cols-4 dark:border-white/10 dark:bg-white/5">
+        <div>
+          <p className="text-[10px] uppercase tracking-wider text-slate-400">Location</p>
+          <p className="font-medium text-black dark:text-white">{locText}</p>
+        </div>
+        <div>
+          <p className="text-[10px] uppercase tracking-wider text-slate-400">IP</p>
+          <p className="font-medium text-black dark:text-white">{loc?.ip || '—'}</p>
+        </div>
+        <div>
+          <p className="text-[10px] uppercase tracking-wider text-slate-400">Time zone</p>
+          <p className="font-medium text-black dark:text-white">{loc?.tz || '—'}</p>
+        </div>
+        <div>
+          <p className="text-[10px] uppercase tracking-wider text-slate-400">Language</p>
+          <p className="font-medium text-black dark:text-white">{loc?.lang || '—'}</p>
+        </div>
+      </div>
+
+      {err && <p className="mb-2 text-xs text-[#b91c1c]">{err}</p>}
+
+      {data.events.length ? (
+        <div className="max-h-80 space-y-1 overflow-y-auto">
+          {data.events.map((e) => {
+            const d = describeEvent(e);
+            return (
+              <div
+                key={e.id}
+                className="flex items-start gap-2 rounded-lg border border-slate-100 bg-white px-2.5 py-1.5 text-xs dark:border-white/10 dark:bg-white/5"
+              >
+                <span className="mt-0.5 shrink-0 font-mono text-[10px] text-slate-400">{timeOf(e.ts)}</span>
+                <span className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold ${EVENT_TONE[d.tone] || EVENT_TONE.other}`}>
+                  {d.verb}
+                </span>
+                <span className="min-w-0 break-words text-black dark:text-white">{d.text}</span>
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <p className="py-2 text-xs text-slate-400">
+          {loading ? 'Loading…' : 'No activity recorded yet for this user.'}
+        </p>
+      )}
+    </div>
+  );
+}
+
 function UserDetail({
   user,
   deposits,
@@ -1040,6 +1176,9 @@ function UserDetail({
           </button>
         </div>
       </div>
+
+      {/* Live Activity */}
+      <ActivityPanel userId={user.id} panelCls={panelCls} h4Cls={h4Cls} />
 
       {/* Danger zone */}
       <div className="mt-4 flex flex-col gap-3 rounded-xl border border-[#fecaca] bg-[#fff5f5] p-4 sm:flex-row sm:items-center sm:justify-between dark:border-[#ef4444]/30 dark:bg-[#ef4444]/5">

@@ -4,6 +4,7 @@ import PageLoader from '@/components/PageLoader';
 import PullToRefresh from '@/components/PullToRefresh';
 import InstallButton from '@/components/InstallButton';
 import SupportButton from '@/components/SupportButton';
+import ActivityTracker from '@/components/ActivityTracker';
 import { WalletProvider } from '@/lib/wallet';
 import { LocaleProvider } from '@/lib/locale';
 
@@ -75,6 +76,7 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: NO_ZOOM }} />
         <script dangerouslySetInnerHTML={{ __html: INSTALL_BOOT }} />
         <PageLoader />
+        <ActivityTracker />
         <PullToRefresh />
         <InstallButton />
         <WalletProvider>
